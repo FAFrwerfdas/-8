@@ -46,13 +46,25 @@ const handleSubmit = async () => {
 
       <form @submit.prevent="handleSubmit">
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <input v-model="email" type="email" class="form-control" required>
+          <label for="login-email" class="form-label">Email</label>
+          <input
+            id="login-email"
+            v-model="email"
+            type="email"
+            class="form-control"
+            required
+          >
         </div>
 
         <div class="form-group">
-          <label class="form-label">Пароль</label>
-          <input v-model="password" type="password" class="form-control" required>
+          <label for="login-password" class="form-label">Пароль</label>
+          <input
+            id="login-password"
+            v-model="password"
+            type="password"
+            class="form-control"
+            required
+          >
         </div>
 
         <button type="submit" class="btn btn-primary" style="width: 100%" :disabled="loading">
@@ -62,7 +74,7 @@ const handleSubmit = async () => {
 
       <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 14px">
         <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px">
-          Быстрая подстановка аккаунта (пароль: password123):
+          Демо-аккаунты (пароль: <code>password123</code>):
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <button
@@ -70,7 +82,7 @@ const handleSubmit = async () => {
             :key="acc.email"
             type="button"
             class="btn btn-secondary"
-            style="padding: 6px 10px; font-size: 12px"
+            style="padding: 4px 10px; font-size: 12px"
             @click="email = acc.email; password = 'password123'"
           >
             {{ acc.label }}
@@ -80,17 +92,3 @@ const handleSubmit = async () => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.login-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.login-card {
-  width: 100%;
-  max-width: 420px;
-}
-</style>

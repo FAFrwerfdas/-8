@@ -9,6 +9,7 @@ export function usePageSeo(options: {
   const canonicalUrl = `${siteUrl}${options.path}`
 
   useHead({
+    htmlAttrs: { lang: 'ru' },
     title: options.title,
     meta: [
       { name: 'description', content: options.description },

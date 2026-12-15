@@ -57,36 +57,49 @@ const handleCreate = async () => {
 
       <form @submit.prevent="handleCreate">
         <div class="form-group">
-          <label class="form-label">Тема обращения</label>
-          <input v-model="title" type="text" class="form-control" placeholder="Например: Не работает доступ к CRM" required>
+          <label for="request-title" class="form-label">Тема обращения</label>
+          <input
+            id="request-title"
+            v-model="title"
+            type="text"
+            class="form-control"
+            placeholder="Например: Не работает доступ к CRM"
+            required
+          >
         </div>
 
         <div v-if="user?.role !== 'Client'" class="form-group">
-          <label class="form-label">Организация-клиент</label>
-          <select v-model="customerId" class="form-control" required>
+          <label for="request-customer" class="form-label">Организация-клиент</label>
+          <select id="request-customer" v-model="customerId" class="form-control" required>
             <option v-for="c in customers" :key="c.id" :value="c.id">{{ c.name }}</option>
           </select>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
           <div class="form-group">
-            <label class="form-label">Категория</label>
-            <select v-model="categoryId" class="form-control" required>
+            <label for="request-category" class="form-label">Категория</label>
+            <select id="request-category" v-model="categoryId" class="form-control" required>
               <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label class="form-label">Приоритет</label>
-            <select v-model="priority" class="form-control">
+            <label for="request-priority" class="form-label">Приоритет</label>
+            <select id="request-priority" v-model="priority" class="form-control">
               <option v-for="(label, key) in PRIORITY_LABELS" :key="key" :value="key">{{ label }}</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Подробное описание</label>
-          <textarea v-model="description" class="form-control" placeholder="Опишите детали проблемы..." required />
+          <label for="request-description" class="form-label">Подробное описание</label>
+          <textarea
+            id="request-description"
+            v-model="description"
+            class="form-control"
+            placeholder="Опишите детали проблемы..."
+            required
+          />
         </div>
 
         <div style="display: flex; gap: 12px">
