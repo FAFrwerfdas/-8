@@ -56,9 +56,10 @@ npm run test:unit
 npm run test:e2e
 ```
 
-## Скриншоты и демо
-- Сценарий 5-минутного демо: [docs/DEMO_SCRIPT.md](https://youtu.be/UANBdHilw9w).
-- Скриншоты ключевых экранов разместите в `docs/screenshots/` (лендинг `/`, список `/requests`, карточка `/requests/[id]`, аналитика `/admin/analytics`).
+## Демо и видеообзор
+- **Демо-видео (5 минут):** [Смотреть видеообзор на YouTube](https://youtu.be/UANBdHilw9w)
+- **Сценарий демонстрации:** [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
+- **Локальный стенд (Docker Compose):** `http://localhost:3000` (запуск командой `docker compose up --build -d`)
 
 ## Сложные места
 - **Оптимистичная блокировка (`409 Conflict`):** сравнение `expectedUpdatedAt` защищает заявку от перезаписи при одновременном редактировании двумя операторами.
