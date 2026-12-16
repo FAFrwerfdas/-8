@@ -57,7 +57,7 @@ npm run test:e2e
 ```
 
 ## Скриншоты и демо
-- Сценарий 5-минутного демо: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+- Сценарий 5-минутного демо: [docs/DEMO_SCRIPT.md](https://youtu.be/UANBdHilw9w).
 - Скриншоты ключевых экранов разместите в `docs/screenshots/` (лендинг `/`, список `/requests`, карточка `/requests/[id]`, аналитика `/admin/analytics`).
 
 ## Сложные места
