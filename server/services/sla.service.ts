@@ -12,9 +12,22 @@ const DEFAULT_SLA: Record<RequestPriority, { responseMinutes: number; resolution
 
 export const slaService = {
   async listPolicies() {
-    const rows = await db.query.slaPolicies.findMany({
+    let rows = await db.query.slaPolicies.findMany({
       orderBy: [asc(slaPolicies.id)],
     })
+
+    if (!rows.length) {
+      await db.insert(slaPolicies).values([
+        { priority: 'critical', responseMinutes: 15, resolutionHours: 4 },
+        { priority: 'high', responseMinutes: 30, resolutionHours: 8 },
+        { priority: 'normal', responseMinutes: 120, resolutionHours: 24 },
+        { priority: 'low', responseMinutes: 240, resolutionHours: 72 },
+      ])
+      rows = await db.query.slaPolicies.findMany({
+        orderBy: [asc(slaPolicies.id)],
+      })
+    }
+
     return rows
   },
 
